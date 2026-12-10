@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bardle streak bridge</title>
+</head>
+<body>
+<!--
+  Read-only bridge for the "Daily Bardle" gadget on pc.starsbit.moe. That page frames this file and
+  receives the saved streaks via postMessage (only to the origins below). Nothing is written here.
+-->
+<script>
+  (function () {
+    var ALLOWED = ['https://pc.starsbit.moe'];
+
+    function read(key) {
+      try {
+        return JSON.parse(window.localStorage.getItem(key) || 'null');
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function snapshot() {
+      var streaks = read('streaks');
+      var guesses = read('guesses');
+      return {
+        type: 'bardle-streak',
+        streaks: (streaks && streaks.streaks) || {},
+        lastList: (guesses && guesses.lastList) || null,
+      };
+    }
+
+    function send(origin) {
+      if (window.parent !== window) {
+        window.parent.postMessage(snapshot(), origin);
+      }
+    }
+
+    window.addEventListener('message', function (event) {
+      if (ALLOWED.indexOf(event.origin) !== -1 && event.data && event.data.type === 'bardle-streak-request') {
+        send(event.origin);
+      }
+    });
+
+    // A game played in another tab or frame of bardle.starsbit.moe updates the gadget right away.
+    window.addEventListener('storage', function (event) {
+      if (event.key === 'streaks' || event.key === null) {
+        ALLOWED.forEach(send);
+      }
+    });
+
+    ALLOWED.forEach(send);
+  })();
+</script>
+</body>
+</html>
