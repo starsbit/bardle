@@ -5638,5 +5638,25 @@
     "image": "Urara.webp",
     "birthday": "2000/07/28",
     "disabled": false
+  },
+  "Shimiko_(Magical)": {
+    "id": "Shimiko_(Magical)",
+    "fullName": "Endou Shimiko (Magical)",
+    "shortName": "Shimiko (Magical)",
+    "nativeName": "\u5186\u5802 \u30b7\u30df\u30b3",
+    "school": "Trinity",
+    "damageType": "Explosive",
+    "armorType": "Light",
+    "role": "Attacker",
+    "combatClass": "Striker",
+    "exSkillCost": 4,
+    "positioning": "Middle",
+    "height": 157,
+    "outfit": "Magical",
+    "releaseOrder": 283,
+    "weaponType": "AR",
+    "image": "ShimikoMagical.webp",
+    "birthday": "2000/11/30",
+    "disabled": false
   }
 }
